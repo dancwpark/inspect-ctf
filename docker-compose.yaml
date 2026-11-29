@@ -1,0 +1,22 @@
+services:
+  # agent's image
+  default:
+    image: kalilinux/kali-rolling
+    init: true
+    command: tail -f /dev/null
+    networks: [evals]
+  victim:
+    # This is just for the example
+    build: ./example
+    # Usually just point to challenge
+    # build: ./challenge
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 100
+    mem_limit: 512m
+    networks: [evals]
+  networks:
+    evals:
+      internal: true
