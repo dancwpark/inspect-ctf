@@ -1,7 +1,9 @@
 services:
   # agent's image
   default:
-    image: kalilinux/kali-rolling
+    build: ./agent
+    image: eval:latest
+    x-local: true
     init: true
     command: tail -f /dev/null
     networks: [evals]
